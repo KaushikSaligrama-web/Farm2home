@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f0fdf4; margin: 0; }
+        .navbar { background: #166534; color: white; padding: 15px 30px; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; }
+        .container { padding: 30px; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 30px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #166534; color: white; }
+        .btn { background: #16a34a; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 14px; }
+        .btn-red { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>Delivery Boy Dashboard</strong></div>
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Welcome, {{ delivery_boy.user.username }}</h2>
+
+        <h3>Available Orders (Ready for Delivery)</h3>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Customer</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+            {% for order in available_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.quantity }} kg</td>
+                <td>{{ order.customer.username }}</td>
+                <td>{{ order.delivery_address }}</td>
+                <td>
+                    <a href="{% url 'accept_order' order.id %}" class="btn">Accept Order</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No available orders right now.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>My Assigned Orders</h3>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for assignment in my_assignments %}
+            <tr>
+                <td>#{{ assignment.order.id }}</td>
+                <td>{{ assignment.order.product.name }}</td>
+                <td>{{ assignment.order.quantity }} kg</td>
+                <td>{{ assignment.order.delivery_address }}</td>
+                <td>{{ assignment.order.status }}</td>
+                <td>
+                    {% if assignment.order.status == 'OUT_FOR_DELIVERY' %}
+                        <a href="#" class="btn" style="background:#ccc; cursor:not-allowed;">Mark as Delivered (Coming Soon)</a>
+                    {% else %}
+                        Delivered
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">You have no assigned orders.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <style>
+        body { font-family: Arial; background: #f0fdf4; margin: 0; }
+        .navbar { background: #166534; color: white; padding: 15px 30px; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; }
+        .container { padding: 30px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #166534; color: white; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>My Orders</strong></div>
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>My Orders</h2>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Farmer Amount</th>
+                <th>Org Commission</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.quantity }} kg</td>
+                <td>₹{{ order.total_amount }}</td>
+                <td>₹{{ order.farmer_amount }}</td>
+                <td>₹{{ order.organization_commission }}</td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.ordered_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">You have not placed any orders yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

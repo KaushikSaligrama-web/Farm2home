@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Farm2Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 40%, #86efac 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #14532d;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 650px;
+            padding: 40px 30px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #166534;
+        }
+
+        .tagline {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #166534;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #14532d;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-get-started {
+            display: inline-block;
+            background: #166534;
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(22, 101, 52, 0.3);
+        }
+
+        .btn-get-started:hover {
+            background: #14532d;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(22, 101, 52, 0.4);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 18px 22px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+        }
+
+        .feature span {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            .tagline {
+                font-size: 1.15rem;
+            }
+            .description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌿 Farm<span>2</span>Home</div>
+        <div class="tagline">Fresh Vegetables Direct from Farmers</div>
+        
+        <p class="description">
+            Buy fresh, organic vegetables straight from local farmers.  
+            No middlemen. Fair prices. Same-day delivery to your doorstep.
+        </p>
+
+        <a href="{% url 'login' %}" class="btn-get-started">Get Started</a>
+
+        <div class="features">
+            <div class="feature">
+                <span>🌱</span>
+                100% Fresh
+            </div>
+            <div class="feature">
+                <span>👨‍🌾</span>
+                Direct from Farm
+            </div>
+            <div class="feature">
+                <span>🚚</span>
+                Fast Delivery
+            </div>
+            <div class="feature">
+                <span>💰</span>
+                Fair Price
+            </div>
+        </div>
+    </div>
+</body>
+</html>

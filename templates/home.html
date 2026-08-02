@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm2Home - Fresh from Farm</title>
+    <style>
+        :root {
+            --primary: #166534;
+            --primary-dark: #14532d;
+            --accent: #16a34a;
+            --light-green: #dcfce7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0fdf4;
+            color: #14532d;
+            line-height: 1.5;
+        }
+
+        /* ========== STYLED NAVBAR ========== */
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 0 5%;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .user-greeting {
+            margin-right: 12px;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #86efac 100%);
+            text-align: center;
+            padding: 80px 20px 90px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(22, 101, 52, 0.12);
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #166534;
+            font-weight: 500;
+        }
+
+        /* ========== PRODUCTS ========== */
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 55px 0 35px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 28px;
+            padding: 0 5% 70px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 40px rgba(22, 101, 52, 0.18);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 6px 0;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 4px;
+        }
+
+        .farmer-name {
+            font-size: 0.85rem;
+            color: #166534;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 8px 0 16px;
+        }
+
+        .btn-buy {
+            display: block;
+            text-align: center;
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .btn-buy:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            background: #64748b;
+        }
+
+        .btn-login:hover {
+            background: #475569;
+        }
+
+        .empty-message {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #bbf7d0;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                height: auto;
+                padding: 15px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 18px;
+                padding: 0 15px 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar">
+        <div class="logo">🌿 Farm2Home</div>
+
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <span class="user-greeting">Hello, {{ user.username }}</span>
+
+                {% if user.farmer %}
+                    <a href="{% url 'farmer_dashboard' %}">Farmer Dashboard</a>
+                {% endif %}
+
+                {% if user.deliveryboy %}
+                    <a href="{% url 'delivery_dashboard' %}">Delivery Dashboard</a>
+                {% endif %}
+
+                <a href="{% url 'my_orders' %}">My Orders</a>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-badge">🌱 Direct from Farmers • No Middleman</div>
+        <h1>Fresh Vegetables<br>Direct from Farm to Home</h1>
+        <p>Fair Price • Same Day Delivery • 100% Fresh</p>
+    </section>
+
+    <!-- ========== PRODUCTS ========== -->
+    <h2 class="section-title">Available Products</h2>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x180?text=No+Image" alt="No Image">
+            {% endif %}
+
+            <div class="card-body">
+                <h3>{{ product.name }}</h3>
+                <div class="price">₹{{ product.price_per_kg }}/kg</div>
+                <div class="meta">Available: {{ product.quantity_available }} kg</div>
+                <div class="farmer-name">by {{ product.farmer.farm_name }}</div>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'place_order' product.id %}" class="btn-buy">Buy Now</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn-buy btn-login">Login to Buy</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty-message">No products available yet. Farmers will add soon!</p>
+        {% endfor %}
+    </div>
+
+    <footer>
+        © 2026 Farm2Home • Fresh vegetables direct from local farmers
+    </footer>
+
+</body>
+</html>
